@@ -424,18 +424,6 @@
         color: [240, 240, 240]
       },
       {
-        desc: 'Chat Cost (' + commPct + '%)',
-        calc: '$ ' + fmt(num) + ' x ' + commPct + '%',
-        amount: '$ ' + fmt(chatCost),
-        color: [230, 170, 80]
-      },
-      {
-        desc: 'Revenue After Chat Cost',
-        calc: '$ ' + fmt(num) + ' - $ ' + fmt(chatCost),
-        amount: '$ ' + fmt(distributable),
-        color: [180, 180, 180]
-      },
-      {
         desc: "Client's Share (" + pctClient + "%)",
         calc: '$ ' + fmt(distributable) + ' x ' + pctClient + '%',
         amount: '$ ' + fmt(clientShare),
@@ -448,6 +436,23 @@
         color: [36, 188, 212]
       }
     ];
+
+    if (chatCost > 0) {
+      rows.splice(1, 0,
+        {
+          desc: 'Chat Cost (' + commPct + '%)',
+          calc: '$ ' + fmt(num) + ' x ' + commPct + '%',
+          amount: '$ ' + fmt(chatCost),
+          color: [230, 170, 80]
+        },
+        {
+          desc: 'Revenue After Chat Cost',
+          calc: '$ ' + fmt(num) + ' - $ ' + fmt(chatCost),
+          amount: '$ ' + fmt(distributable),
+          color: [180, 180, 180]
+        }
+      );
+    }
 
     doc.setLineWidth(0.2);
     doc.setDrawColor(40, 40, 40);
